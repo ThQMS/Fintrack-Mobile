@@ -29,12 +29,16 @@ O **FinanceTracker** permite registrar receitas e despesas e enxergar
 imediatamente para onde o dinheiro vai — resumos mensais, tendências de fluxo de
 caixa e distribuição por categoria.
 
-Ele é **offline-first**: cada transação é persistida localmente (SQLite) e
-reconciliada com o backend quando a conexão volta, de modo que a interface nunca
-fica travada esperando a rede. Todo o domínio é modelado com um padrão
-`Result<T, Failure>` (sem exceções espalhadas) e os valores monetários são
-guardados em **centavos inteiros**, eliminando bugs clássicos de ponto
-flutuante.
+Ele é **offline-first**: cada transação é persistida localmente (SQLite) e a
+camada de dados está pronta para reconciliar com um backend quando a conexão
+volta, de modo que a interface nunca fica travada esperando a rede. Todo o
+domínio é modelado com um padrão `Result<T, Failure>` (sem exceções espalhadas)
+e os valores monetários são guardados em **centavos inteiros**, eliminando bugs
+clássicos de ponto flutuante.
+
+> **Status:** projeto de estudo / portfólio. O foco deste repositório é o app
+> mobile; a API de backend para autenticação e sincronização faz parte do
+> [roadmap](#roadmap) e ainda **não está incluída** aqui.
 
 ## Principais recursos
 
@@ -47,8 +51,8 @@ flutuante.
 - 📈 **Relatórios** — relatório por período e gráfico de pizza por categoria.
 - 💰 **Dinheiro sem erro de arredondamento** — _value object_ `Money` em centavos
   inteiros.
-- 🌐 **Sincronização** — fluxo de dados local + remoto pronto para um backend
-  companheiro.
+- 🌐 **Sincronização** — camada de dados local + remota preparada para um backend
+  companheiro (ainda **não incluído** neste repositório).
 
 ## Stack e bibliotecas
 

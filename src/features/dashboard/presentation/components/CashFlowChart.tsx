@@ -17,7 +17,7 @@ interface ChartDatum {
 }
 
 /**
- * Income vs expense bars per month. victory-native@40 renders with Skia, so the
+ * Income vs expense bars per month. victory-native@41 renders with Skia, so the
  * host app must wrap the tree in a GestureHandlerRootView (see App.tsx).
  */
 export const CashFlowChart: React.FC<CashFlowChartProps> = ({ data }) => {
