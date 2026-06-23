@@ -12,7 +12,6 @@
 
 - [Visão geral](#visão-geral)
 - [Principais recursos](#principais-recursos)
-- [Screenshots](#screenshots)
 - [Stack e bibliotecas](#stack-e-bibliotecas)
 - [Arquitetura](#arquitetura)
 - [Estrutura de pastas](#estrutura-de-pastas)
@@ -50,15 +49,6 @@ flutuante.
   inteiros.
 - 🌐 **Sincronização** — fluxo de dados local + remoto pronto para um backend
   companheiro.
-
-## Screenshots
-
-> _Adicione aqui prints reais ou um GIF curto de demonstração assim que a UI
-> estiver rodando._
->
-> | Dashboard       | Transações         | Relatórios    |
-> | --------------- | ------------------ | ------------- |
-> | _dashboard.png_ | _transactions.png_ | _reports.png_ |
 
 ## Stack e bibliotecas
 
