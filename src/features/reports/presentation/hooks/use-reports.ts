@@ -24,7 +24,9 @@ export function useReports(accountId: string, months: CashFlowMonths = 6) {
       if (period.isErr()) {
         throw mapFailureToError(period.error);
       }
-      const byCategory = await c.getCategoryReportUseCase.execute({ accountId });
+      const byCategory = await c.getCategoryReportUseCase.execute({
+        accountId,
+      });
       if (byCategory.isErr()) {
         throw mapFailureToError(byCategory.error);
       }

@@ -1,9 +1,7 @@
 import { err, ok } from '../../src/core/error/result';
 import { cacheFailure } from '../../src/core/error/failures';
 import { Transaction } from '../../src/features/transactions/domain/entities/transaction';
-import {
-  TransactionRepository,
-} from '../../src/features/transactions/domain/repositories/transaction-repository.interface';
+import { TransactionRepository } from '../../src/features/transactions/domain/repositories/transaction-repository.interface';
 import {
   CreateTransactionParams,
   CreateTransactionUseCase,
@@ -74,7 +72,9 @@ describe('CreateTransactionUseCase', () => {
 
     expect(result.isOk()).toBe(true);
     if (result.isOk()) {
-      expect(result.value).toEqual(repository.create.mock.calls[0][0] as Transaction);
+      expect(result.value).toEqual(
+        repository.create.mock.calls[0][0] as Transaction,
+      );
     }
   });
 });

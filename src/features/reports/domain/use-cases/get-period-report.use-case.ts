@@ -14,6 +14,9 @@ export class GetPeriodReportUseCase {
     accountId: string,
     months: CashFlowMonths = 6,
   ): Promise<Result<CashFlowData[], Failure>> {
-    return new GetCashFlowUseCase(this.repository).execute({ accountId, months });
+    return new GetCashFlowUseCase(this.repository).execute({
+      accountId,
+      months,
+    });
   }
 }

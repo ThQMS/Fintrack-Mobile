@@ -130,8 +130,16 @@ export const AddTransactionScreen: React.FC<AddTransactionScreenProps> = ({
 };
 
 const styles = StyleSheet.create({
-  title: { ...typography.h2, color: colors.textPrimary, marginVertical: spacing.md },
+  title: {
+    ...typography.h2,
+    color: colors.textPrimary,
+    marginVertical: spacing.md,
+  },
   typeRow: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
   typeButton: { flex: 1 },
-  error: { ...typography.caption, color: colors.error, marginBottom: spacing.sm },
+  error: {
+    ...typography.caption,
+    color: colors.error,
+    marginBottom: spacing.sm,
+  },
 });

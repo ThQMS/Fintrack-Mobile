@@ -7,7 +7,9 @@ import {
 
 /** Amount was zero or negative when creating a transaction. */
 export const invalidAmount = (): ValidationFailure =>
-  validationFailure({ amount: ['Transaction amount must be greater than zero'] });
+  validationFailure({
+    amount: ['Transaction amount must be greater than zero'],
+  });
 
 /** Referenced category does not exist. */
 export const categoryNotFound = (): ValidationFailure =>

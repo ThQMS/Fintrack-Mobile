@@ -22,7 +22,9 @@ export class TransactionRepositoryImpl implements TransactionRepository {
     private readonly network: NetworkStatus,
   ) {}
 
-  async findAll(filters?: TransactionFilters): Promise<Result<Transaction[], Failure>> {
+  async findAll(
+    filters?: TransactionFilters,
+  ): Promise<Result<Transaction[], Failure>> {
     if (await this.network.isConnected()) {
       const result = await this.remote.findAll(filters);
       if (result.isOk()) {
@@ -40,16 +42,22 @@ export class TransactionRepositoryImpl implements TransactionRepository {
     if (await this.network.isConnected()) {
       const result = await this.remote.findById(id);
       if (result.isOk()) {
-        await this.local.upsert(TransactionModel.fromDomain(result.value, 'synced'));
+        await this.local.upsert(
+          TransactionModel.fromDomain(result.value, 'synced'),
+        );
         return result;
       }
     }
     return this.local.findById(id);
   }
 
-  async create(transaction: Transaction): Promise<Result<Transaction, Failure>> {
+  async create(
+    transaction: Transaction,
+  ): Promise<Result<Transaction, Failure>> {
     // salva localmente primeiro (optimistic)
-    await this.local.insert(TransactionModel.fromDomain(transaction, 'pending'));
+    await this.local.insert(
+      TransactionModel.fromDomain(transaction, 'pending'),
+    );
 
     if (await this.network.isConnected()) {
       const result = await this.remote.create(transaction);
@@ -57,7 +65,9 @@ export class TransactionRepositoryImpl implements TransactionRepository {
         await this.local.markPendingSync(transaction.id);
         return ok(transaction); // retorna o local mesmo assim
       }
-      await this.local.upsert(TransactionModel.fromDomain(result.value, 'synced'));
+      await this.local.upsert(
+        TransactionModel.fromDomain(result.value, 'synced'),
+      );
       return result;
     }
 
@@ -72,7 +82,9 @@ export class TransactionRepositoryImpl implements TransactionRepository {
     if (await this.network.isConnected()) {
       const result = await this.remote.update(id, updates);
       if (result.isOk()) {
-        await this.local.upsert(TransactionModel.fromDomain(result.value, 'synced'));
+        await this.local.upsert(
+          TransactionModel.fromDomain(result.value, 'synced'),
+        );
       }
       return result;
     }

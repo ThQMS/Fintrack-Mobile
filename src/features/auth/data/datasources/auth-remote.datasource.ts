@@ -17,7 +17,9 @@ export class AuthRemoteDataSource {
     return handleResponse<AuthSessionDto>(res);
   }
 
-  async register(params: RegisterParams): Promise<Result<AuthSessionDto, Failure>> {
+  async register(
+    params: RegisterParams,
+  ): Promise<Result<AuthSessionDto, Failure>> {
     const res = await this.client.post('/auth/register', params);
     return handleResponse<AuthSessionDto>(res);
   }

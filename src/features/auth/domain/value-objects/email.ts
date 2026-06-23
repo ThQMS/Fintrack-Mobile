@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { Result, ok, err } from '../../../../core/error/result';
-import { ValidationFailure, validationFailure } from '../../../../core/error/failures';
+import {
+  ValidationFailure,
+  validationFailure,
+} from '../../../../core/error/failures';
 
 const schema = z.string().trim().toLowerCase().email();
 

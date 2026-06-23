@@ -1,6 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '../../../../shared/theme/theme';
+import {
+  colors,
+  radius,
+  spacing,
+  typography,
+} from '../../../../shared/theme/theme';
 import { Category } from '../../domain/entities/category';
 
 interface CategoryBadgeProps {
@@ -8,7 +13,12 @@ interface CategoryBadgeProps {
 }
 
 export const CategoryBadge: React.FC<CategoryBadgeProps> = ({ category }) => (
-  <View style={[styles.badge, { backgroundColor: category.color ?? colors.surface }]}>
+  <View
+    style={[
+      styles.badge,
+      { backgroundColor: category.color ?? colors.surface },
+    ]}
+  >
     {category.icon ? <Text style={styles.icon}>{category.icon}</Text> : null}
     <Text style={styles.label}>{category.name}</Text>
   </View>

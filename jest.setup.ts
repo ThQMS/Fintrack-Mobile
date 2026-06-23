@@ -13,9 +13,11 @@ jest.mock('react-native-reanimated', () =>
 );
 
 // Safe area context official mock (avoids needing native insets).
-jest.mock('react-native-safe-area-context', () =>
-  require('react-native-safe-area-context/jest/mock').default ??
-  require('react-native-safe-area-context/jest/mock'),
+jest.mock(
+  'react-native-safe-area-context',
+  () =>
+    require('react-native-safe-area-context/jest/mock').default ??
+    require('react-native-safe-area-context/jest/mock'),
 );
 
 // AsyncStorage: simple in-memory Map-backed mock.
@@ -24,7 +26,9 @@ jest.mock('@react-native-async-storage/async-storage', () => {
   return {
     __esModule: true,
     default: {
-      getItem: jest.fn(async (key: string) => (store.has(key) ? store.get(key)! : null)),
+      getItem: jest.fn(async (key: string) =>
+        store.has(key) ? store.get(key)! : null,
+      ),
       setItem: jest.fn(async (key: string, value: string) => {
         store.set(key, value);
       }),
@@ -32,7 +36,7 @@ jest.mock('@react-native-async-storage/async-storage', () => {
         store.delete(key);
       }),
       multiRemove: jest.fn(async (keys: string[]) => {
-        keys.forEach((k) => store.delete(k));
+        keys.forEach(k => store.delete(k));
       }),
       getAllKeys: jest.fn(async () => Array.from(store.keys())),
       clear: jest.fn(async () => {
@@ -47,7 +51,9 @@ jest.mock('react-native-keychain', () => ({
   setGenericPassword: jest.fn(async () => true),
   getGenericPassword: jest.fn(async () => false),
   resetGenericPassword: jest.fn(async () => true),
-  ACCESSIBLE: { WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'WHEN_UNLOCKED_THIS_DEVICE_ONLY' },
+  ACCESSIBLE: {
+    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'WHEN_UNLOCKED_THIS_DEVICE_ONLY',
+  },
   ACCESS_CONTROL: {},
   SECURITY_LEVEL: {},
 }));
@@ -85,12 +91,22 @@ jest.mock('victory-native', () => {
 jest.mock('@shopify/flash-list', () => {
   const React = require('react');
   return {
-    FlashList: ({ data, renderItem }: { data?: unknown[]; renderItem?: (arg: { item: unknown; index: number }) => unknown }) =>
+    FlashList: ({
+      data,
+      renderItem,
+    }: {
+      data?: unknown[];
+      renderItem?: (arg: { item: unknown; index: number }) => unknown;
+    }) =>
       React.createElement(
         React.Fragment,
         null,
         (data ?? []).map((item, index) =>
-          React.createElement(React.Fragment, { key: index }, renderItem?.({ item, index })),
+          React.createElement(
+            React.Fragment,
+            { key: index },
+            renderItem?.({ item, index }),
+          ),
         ),
       ),
   };

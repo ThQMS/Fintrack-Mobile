@@ -1,6 +1,4 @@
-import {
-  createTransaction,
-} from '../../src/features/transactions/domain/entities/transaction';
+import { createTransaction } from '../../src/features/transactions/domain/entities/transaction';
 import { Money } from '../../src/features/transactions/domain/value-objects/money';
 
 const validParams = {
@@ -34,7 +32,9 @@ describe('createTransaction', () => {
     expect(result.isErr()).toBe(true);
     if (result.isErr()) {
       expect(result.error._tag).toBe('ValidationFailure');
-      expect(result.error.errors.amount).toContain('Amount must be greater than zero');
+      expect(result.error.errors.amount).toContain(
+        'Amount must be greater than zero',
+      );
     }
   });
 
@@ -47,7 +47,9 @@ describe('createTransaction', () => {
     expect(result.isErr()).toBe(true);
     if (result.isErr()) {
       expect(result.error._tag).toBe('ValidationFailure');
-      expect(result.error.errors.description).toContain('Description is required');
+      expect(result.error.errors.description).toContain(
+        'Description is required',
+      );
     }
   });
 });

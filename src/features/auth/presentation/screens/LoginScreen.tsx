@@ -52,7 +52,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
       {error ? <Text style={styles.error}>{failureMessage(error)}</Text> : null}
 
-      <Button title="Sign in" onPress={handleLogin} loading={status === 'loading'} />
+      <Button
+        title="Sign in"
+        onPress={handleLogin}
+        loading={status === 'loading'}
+      />
       <Button
         title="Create an account"
         variant="secondary"
@@ -66,7 +70,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 const styles = StyleSheet.create({
   header: { marginBottom: spacing.xl, marginTop: spacing.xl },
   title: { ...typography.h1, color: colors.primary },
-  subtitle: { ...typography.body, color: colors.textSecondary, marginTop: spacing.xs },
-  error: { ...typography.caption, color: colors.error, marginBottom: spacing.sm },
+  subtitle: {
+    ...typography.body,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+  },
+  error: {
+    ...typography.caption,
+    color: colors.error,
+    marginBottom: spacing.sm,
+  },
   secondary: { marginTop: spacing.sm },
 });

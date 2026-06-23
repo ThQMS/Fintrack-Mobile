@@ -14,7 +14,9 @@ import { Money } from '../../../transactions/domain/value-objects/money';
 export class GetCategoryReportUseCase {
   constructor(private readonly repository: TransactionRepository) {}
 
-  async execute(filters: TransactionFilters): Promise<Result<CategorySummary[], Failure>> {
+  async execute(
+    filters: TransactionFilters,
+  ): Promise<Result<CategorySummary[], Failure>> {
     const result = await this.repository.findAll(filters);
     if (result.isErr()) {
       return err(result.error);

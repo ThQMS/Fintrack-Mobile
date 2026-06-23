@@ -6,7 +6,10 @@ interface SearchBarProps {
   onChangeText: (value: string) => void;
 }
 
-export const SearchBar: React.FC<SearchBarProps> = ({ value, onChangeText }) => (
+export const SearchBar: React.FC<SearchBarProps> = ({
+  value,
+  onChangeText,
+}) => (
   <Input
     value={value}
     onChangeText={onChangeText}

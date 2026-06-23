@@ -1,9 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { getContainer } from '../../../../core/di/container';
 import { MonthlySummary } from '../../domain/repositories/transaction-repository.interface';
-import {
-  GetMonthlySummaryParams,
-} from '../../domain/use-cases/get-monthly-summary.use-case';
+import { GetMonthlySummaryParams } from '../../domain/use-cases/get-monthly-summary.use-case';
 import { mapFailureToError } from '../../../../shared/utils/failure.utils';
 
 /** React Query hook backed by the GetMonthlySummary use-case. */

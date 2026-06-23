@@ -1,7 +1,12 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { MoneyText } from '../../../../shared/components/MoneyText';
-import { colors, radius, spacing, typography } from '../../../../shared/theme/theme';
+import {
+  colors,
+  radius,
+  spacing,
+  typography,
+} from '../../../../shared/theme/theme';
 import { Money } from '../../../transactions/domain/value-objects/money';
 import { DashboardMonthIndicator } from '../../domain/use-cases/get-dashboard-summary.use-case';
 
@@ -20,7 +25,10 @@ export const BalanceCard: React.FC<BalanceCardProps> = ({ balance, trend }) => (
         <Text style={styles.subLabel}>Previous month</Text>
         <Text style={styles.trend}>{trend.direction}</Text>
       </View>
-      <MoneyText cents={trend.difference.toCents()} style={styles.trendAmount} />
+      <MoneyText
+        cents={trend.difference.toCents()}
+        style={styles.trendAmount}
+      />
     </View>
   </View>
 );

@@ -14,7 +14,9 @@ describe('MoneyText', () => {
     await render(<MoneyText cents={1000} colored />);
 
     expect(screen.getByText(expectedBRL(1000)).props.style).toEqual(
-      expect.arrayContaining([expect.objectContaining({ color: colors.income })]),
+      expect.arrayContaining([
+        expect.objectContaining({ color: colors.income }),
+      ]),
     );
   });
 
@@ -22,7 +24,9 @@ describe('MoneyText', () => {
     await render(<MoneyText cents={-1000} colored />);
 
     expect(screen.getByText(expectedBRL(-1000)).props.style).toEqual(
-      expect.arrayContaining([expect.objectContaining({ color: colors.expense })]),
+      expect.arrayContaining([
+        expect.objectContaining({ color: colors.expense }),
+      ]),
     );
   });
 

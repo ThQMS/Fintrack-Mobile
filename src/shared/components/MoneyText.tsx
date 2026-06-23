@@ -10,13 +10,19 @@ interface MoneyTextProps {
   style?: TextStyle;
 }
 
-export const MoneyText: React.FC<MoneyTextProps> = ({ cents, colored, style }) => {
+export const MoneyText: React.FC<MoneyTextProps> = ({
+  cents,
+  colored,
+  style,
+}) => {
   const color = colored
     ? cents < 0
       ? colors.expense
       : colors.income
     : colors.textPrimary;
-  return <Text style={[styles.text, { color }, style]}>{formatMoney(cents)}</Text>;
+  return (
+    <Text style={[styles.text, { color }, style]}>{formatMoney(cents)}</Text>
+  );
 };
 
 const styles = StyleSheet.create({

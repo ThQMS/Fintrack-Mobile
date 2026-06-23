@@ -13,7 +13,12 @@ interface InputProps extends TextInputProps {
   error?: string;
 }
 
-export const Input: React.FC<InputProps> = ({ label, error, style, ...rest }) => (
+export const Input: React.FC<InputProps> = ({
+  label,
+  error,
+  style,
+  ...rest
+}) => (
   <View style={styles.container}>
     {label ? <Text style={styles.label}>{label}</Text> : null}
     <TextInput
@@ -27,7 +32,11 @@ export const Input: React.FC<InputProps> = ({ label, error, style, ...rest }) =>
 
 const styles = StyleSheet.create({
   container: { marginBottom: spacing.md },
-  label: { ...typography.caption, color: colors.textSecondary, marginBottom: spacing.xs },
+  label: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    marginBottom: spacing.xs,
+  },
   input: {
     ...typography.body,
     color: colors.textPrimary,

@@ -25,7 +25,9 @@ export class AuthLocalDataSource {
   }
 
   async getRefreshToken(): Promise<string | null> {
-    const creds = await Keychain.getGenericPassword({ service: REFRESH_SERVICE });
+    const creds = await Keychain.getGenericPassword({
+      service: REFRESH_SERVICE,
+    });
     return creds ? creds.password : null;
   }
 

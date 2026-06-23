@@ -21,8 +21,18 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 );
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.lg,
+  },
   icon: { fontSize: 40, marginBottom: spacing.sm },
   title: { ...typography.title, color: colors.textPrimary },
-  description: { ...typography.caption, color: colors.textSecondary, textAlign: 'center', marginTop: spacing.xs },
+  description: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginTop: spacing.xs,
+  },
 });

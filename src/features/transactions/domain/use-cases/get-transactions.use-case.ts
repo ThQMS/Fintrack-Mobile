@@ -9,7 +9,9 @@ import {
 export class GetTransactionsUseCase {
   constructor(private readonly repository: TransactionRepository) {}
 
-  execute(filters: TransactionFilters = {}): Promise<Result<Transaction[], Failure>> {
+  execute(
+    filters: TransactionFilters = {},
+  ): Promise<Result<Transaction[], Failure>> {
     return this.repository.findAll(filters);
   }
 }

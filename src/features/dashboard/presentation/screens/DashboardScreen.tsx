@@ -10,7 +10,9 @@ import { CategoryBreakdown } from '../components/CategoryBreakdown';
 import { RecentTransactions } from '../components/RecentTransactions';
 import { useDashboardSummary } from '../hooks/use-dashboard-summary';
 
-export const DashboardScreen: React.FC<{ accountId: string }> = ({ accountId }) => {
+export const DashboardScreen: React.FC<{ accountId: string }> = ({
+  accountId,
+}) => {
   const {
     data: summary,
     isLoading,

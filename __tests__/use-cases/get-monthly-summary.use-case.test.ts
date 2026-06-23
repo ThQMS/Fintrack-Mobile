@@ -1,12 +1,8 @@
 import { err, ok } from '../../src/core/error/result';
 import { cacheFailure } from '../../src/core/error/failures';
 import { Transaction } from '../../src/features/transactions/domain/entities/transaction';
-import {
-  TransactionRepository,
-} from '../../src/features/transactions/domain/repositories/transaction-repository.interface';
-import {
-  GetMonthlySummaryUseCase,
-} from '../../src/features/transactions/domain/use-cases/get-monthly-summary.use-case';
+import { TransactionRepository } from '../../src/features/transactions/domain/repositories/transaction-repository.interface';
+import { GetMonthlySummaryUseCase } from '../../src/features/transactions/domain/use-cases/get-monthly-summary.use-case';
 import { Money } from '../../src/features/transactions/domain/value-objects/money';
 
 const transaction = (

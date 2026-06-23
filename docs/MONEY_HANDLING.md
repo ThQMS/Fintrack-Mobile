@@ -7,7 +7,7 @@ JavaScript numbers are floating-point values. They are good for many calculation
 Classic example:
 
 ```ts
-0.1 + 0.2 !== 0.3
+0.1 + 0.2 !== 0.3;
 ```
 
 Small rounding errors become visible when totals, balances and charts aggregate many transactions.
