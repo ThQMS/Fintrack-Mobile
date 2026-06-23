@@ -8,7 +8,9 @@ import { useReports } from '../hooks/use-reports';
 import { PeriodChart } from '../components/PeriodChart';
 import { CategoryPieChart } from '../components/CategoryPieChart';
 
-export const ReportsScreen: React.FC<{ accountId: string }> = ({ accountId }) => {
+export const ReportsScreen: React.FC<{ accountId: string }> = ({
+  accountId,
+}) => {
   const { data, isLoading, error, refetch } = useReports(accountId);
 
   if (isLoading) {
@@ -32,6 +34,14 @@ export const ReportsScreen: React.FC<{ accountId: string }> = ({ accountId }) =>
 };
 
 const styles = StyleSheet.create({
-  title: { ...typography.h1, color: colors.textPrimary, marginBottom: spacing.md },
-  section: { ...typography.title, color: colors.textPrimary, marginVertical: spacing.md },
+  title: {
+    ...typography.h1,
+    color: colors.textPrimary,
+    marginBottom: spacing.md,
+  },
+  section: {
+    ...typography.title,
+    color: colors.textPrimary,
+    marginVertical: spacing.md,
+  },
 });

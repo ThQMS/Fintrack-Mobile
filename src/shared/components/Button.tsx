@@ -35,7 +35,8 @@ export const Button: React.FC<ButtonProps> = ({
         variant === 'primary' ? styles.primary : styles.secondary,
         isDisabled && styles.disabled,
         style,
-      ]}>
+      ]}
+    >
       {loading ? (
         <ActivityIndicator color={colors.textInverse} />
       ) : (
@@ -43,7 +44,8 @@ export const Button: React.FC<ButtonProps> = ({
           style={[
             styles.label,
             variant === 'secondary' && styles.labelSecondary,
-          ]}>
+          ]}
+        >
           {title}
         </Text>
       )}
@@ -60,7 +62,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   primary: { backgroundColor: colors.primary },
-  secondary: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.primary },
+  secondary: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: colors.primary,
+  },
   disabled: { opacity: 0.5 },
   label: { ...typography.title, color: colors.textInverse },
   labelSecondary: { color: colors.primary },

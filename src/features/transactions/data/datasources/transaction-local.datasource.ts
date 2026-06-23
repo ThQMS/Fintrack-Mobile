@@ -1,6 +1,10 @@
 import type { DB } from '@op-engineering/op-sqlite';
 import { Result, ok, err } from '../../../../core/error/result';
-import { Failure, cacheFailure, notFoundFailure } from '../../../../core/error/failures';
+import {
+  Failure,
+  cacheFailure,
+  notFoundFailure,
+} from '../../../../core/error/failures';
 import { Transaction } from '../../domain/entities/transaction';
 import { TransactionFilters } from '../../domain/repositories/transaction-repository.interface';
 import { TransactionModel, TransactionRow } from '../models/transaction.model';
@@ -45,7 +49,9 @@ const params = (row: TransactionRow): (string | number | null)[] => [
 export class TransactionLocalDataSource {
   constructor(private readonly db: DB) {}
 
-  async findAll(filters?: TransactionFilters): Promise<Result<Transaction[], Failure>> {
+  async findAll(
+    filters?: TransactionFilters,
+  ): Promise<Result<Transaction[], Failure>> {
     try {
       const where: string[] = [];
       const args: (string | number)[] = [];
@@ -148,5 +154,4 @@ export class TransactionLocalDataSource {
     const rows = (result.rows ?? []) as unknown as TransactionRow[];
     return rows.map(TransactionModel.toDomain);
   }
-
 }

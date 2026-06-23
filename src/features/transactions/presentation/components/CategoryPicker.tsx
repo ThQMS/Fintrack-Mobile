@@ -1,6 +1,11 @@
 import React from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '../../../../shared/theme/theme';
+import {
+  colors,
+  radius,
+  spacing,
+  typography,
+} from '../../../../shared/theme/theme';
 import { Category } from '../../domain/entities/category';
 
 interface CategoryPickerProps {
@@ -33,13 +38,17 @@ export const CategoryPicker: React.FC<CategoryPickerProps> = ({
               styles.item,
               { borderColor: item.color ?? colors.border },
               selected && styles.selected,
-            ]}>
+            ]}
+          >
             <View
               style={[
                 styles.swatch,
                 { backgroundColor: item.color ?? colors.border },
-              ]}>
-              <Text style={styles.icon}>{item.icon ?? item.name.slice(0, 1)}</Text>
+              ]}
+            >
+              <Text style={styles.icon}>
+                {item.icon ?? item.name.slice(0, 1)}
+              </Text>
             </View>
             <Text style={styles.name} numberOfLines={1}>
               {item.name}
@@ -54,7 +63,11 @@ export const CategoryPicker: React.FC<CategoryPickerProps> = ({
 
 const styles = StyleSheet.create({
   container: { marginBottom: spacing.md },
-  label: { ...typography.caption, color: colors.textSecondary, marginBottom: spacing.xs },
+  label: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    marginBottom: spacing.xs,
+  },
   list: { gap: spacing.sm },
   item: {
     width: 104,

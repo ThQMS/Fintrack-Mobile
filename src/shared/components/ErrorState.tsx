@@ -15,12 +15,24 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
   <View style={styles.container}>
     <Text style={styles.title}>⚠️</Text>
     <Text style={styles.message}>{message}</Text>
-    {onRetry ? <Button title="Try again" variant="secondary" onPress={onRetry} /> : null}
+    {onRetry ? (
+      <Button title="Try again" variant="secondary" onPress={onRetry} />
+    ) : null}
   </View>
 );
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.lg,
+  },
   title: { fontSize: 40, marginBottom: spacing.sm },
-  message: { ...typography.body, color: colors.textSecondary, textAlign: 'center', marginBottom: spacing.md },
+  message: {
+    ...typography.body,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: spacing.md,
+  },
 });

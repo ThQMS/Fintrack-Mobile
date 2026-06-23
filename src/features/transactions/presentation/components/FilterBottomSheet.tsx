@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../../../../shared/components/Button';
-import { colors, radius, spacing, typography } from '../../../../shared/theme/theme';
+import {
+  colors,
+  radius,
+  spacing,
+  typography,
+} from '../../../../shared/theme/theme';
 import { Category } from '../../domain/entities/category';
 import { TransactionFilters } from '../../domain/repositories/transaction-repository.interface';
 import { TransactionType } from '../../domain/value-objects/transaction-type';
@@ -25,7 +30,9 @@ const periodFromFilters = (filters: TransactionFilters): Period => {
   return ageDays > 45 ? '90' : '30';
 };
 
-const periodDates = (period: Period): Pick<TransactionFilters, 'dateFrom' | 'dateTo'> => {
+const periodDates = (
+  period: Period,
+): Pick<TransactionFilters, 'dateFrom' | 'dateTo'> => {
   if (period === 'all') return {};
   const dateFrom = new Date();
   dateFrom.setDate(dateFrom.getDate() - Number(period));
@@ -68,7 +75,12 @@ export const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
   };
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType="slide"
+      onRequestClose={onClose}
+    >
       <Pressable style={styles.backdrop} onPress={onClose} />
       <View style={styles.sheet}>
         <Text style={styles.title}>Filters</Text>
@@ -103,7 +115,12 @@ export const FilterBottomSheet: React.FC<FilterBottomSheetProps> = ({
           ))}
         </View>
         <View style={styles.actions}>
-          <Button title="Clear" variant="secondary" onPress={clear} style={styles.button} />
+          <Button
+            title="Clear"
+            variant="secondary"
+            onPress={clear}
+            style={styles.button}
+          />
           <Button title="Apply" onPress={apply} style={styles.button} />
         </View>
       </View>
@@ -119,7 +136,11 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.lg,
     padding: spacing.md,
   },
-  title: { ...typography.title, color: colors.textPrimary, marginBottom: spacing.md },
+  title: {
+    ...typography.title,
+    color: colors.textPrimary,
+    marginBottom: spacing.md,
+  },
   row: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
   actions: { flexDirection: 'row', gap: spacing.sm },
   button: { flex: 1 },

@@ -3,21 +3,41 @@ export type Result<T, E> = Ok<T> | Err<E>;
 export class Ok<T> {
   readonly _tag = 'Ok' as const;
   constructor(public readonly value: T) {}
-  isOk(): this is Ok<T> { return true; }
-  isErr(): this is Err<never> { return false; }
-  map<U>(fn: (value: T) => U): Result<U, never> { return new Ok(fn(this.value)); }
-  mapErr<F>(_fn: (e: never) => F): Result<T, F> { return this; }
-  unwrapOr(_default: T): T { return this.value; }
+  isOk(): this is Ok<T> {
+    return true;
+  }
+  isErr(): this is Err<never> {
+    return false;
+  }
+  map<U>(fn: (value: T) => U): Result<U, never> {
+    return new Ok(fn(this.value));
+  }
+  mapErr<F>(_fn: (e: never) => F): Result<T, F> {
+    return this;
+  }
+  unwrapOr(_default: T): T {
+    return this.value;
+  }
 }
 
 export class Err<E> {
   readonly _tag = 'Err' as const;
   constructor(public readonly error: E) {}
-  isOk(): this is Ok<never> { return false; }
-  isErr(): this is Err<E> { return true; }
-  map<U>(_fn: (value: never) => U): Result<U, E> { return this; }
-  mapErr<F>(fn: (e: E) => F): Result<never, F> { return new Err(fn(this.error)); }
-  unwrapOr<T>(defaultValue: T): T { return defaultValue; }
+  isOk(): this is Ok<never> {
+    return false;
+  }
+  isErr(): this is Err<E> {
+    return true;
+  }
+  map<U>(_fn: (value: never) => U): Result<U, E> {
+    return this;
+  }
+  mapErr<F>(fn: (e: E) => F): Result<never, F> {
+    return new Err(fn(this.error));
+  }
+  unwrapOr<T>(defaultValue: T): T {
+    return defaultValue;
+  }
 }
 
 export const ok = <T>(value: T): Ok<T> => new Ok(value);

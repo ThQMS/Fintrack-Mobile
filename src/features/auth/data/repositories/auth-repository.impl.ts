@@ -51,7 +51,9 @@ export class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-  private async persistSession(dto: AuthSessionDto): AppAsyncResult<AuthSession> {
+  private async persistSession(
+    dto: AuthSessionDto,
+  ): AppAsyncResult<AuthSession> {
     try {
       await this.local.saveTokens(dto.access_token, dto.refresh_token);
       await this.local.saveUser(dto.user);

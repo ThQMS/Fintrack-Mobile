@@ -1,6 +1,11 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '../../../../shared/theme/theme';
+import {
+  colors,
+  radius,
+  spacing,
+  typography,
+} from '../../../../shared/theme/theme';
 import { formatPercent } from '../../../../shared/utils/format.utils';
 import { MoneyText } from '../../../../shared/components/MoneyText';
 import { CategorySummary } from '../../../transactions/domain/repositories/transaction-repository.interface';
@@ -33,9 +38,27 @@ export const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: spacing.md },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.sm },
+  container: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+  },
   label: { ...typography.body, color: colors.textPrimary, flex: 1 },
-  percent: { ...typography.caption, color: colors.textSecondary, width: 56, textAlign: 'right' },
-  amount: { ...typography.body, color: colors.textPrimary, width: 110, textAlign: 'right' },
+  percent: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    width: 56,
+    textAlign: 'right',
+  },
+  amount: {
+    ...typography.body,
+    color: colors.textPrimary,
+    width: 110,
+    textAlign: 'right',
+  },
 });

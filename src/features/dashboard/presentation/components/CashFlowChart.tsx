@@ -29,7 +29,11 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({ data }) => {
 
   return (
     <View style={styles.container}>
-      <CartesianChart data={chartData} xKey="label" yKeys={['income', 'expense']}>
+      <CartesianChart
+        data={chartData}
+        xKey="label"
+        yKeys={['income', 'expense']}
+      >
         {({ points: chartPoints, chartBounds }) => (
           <>
             <Bar

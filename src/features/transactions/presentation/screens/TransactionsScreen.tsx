@@ -17,7 +17,9 @@ import { TransactionCard } from '../components/TransactionCard';
 import { defaultCategories } from '../constants/default-categories';
 import { useTransactions } from '../hooks/use-transactions';
 
-export const TransactionsScreen: React.FC<{ accountId: string }> = ({ accountId }) => {
+export const TransactionsScreen: React.FC<{ accountId: string }> = ({
+  accountId,
+}) => {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -81,7 +83,10 @@ export const TransactionsScreen: React.FC<{ accountId: string }> = ({ accountId 
           />
         )}
         ListEmptyComponent={
-          <EmptyState title="No transactions yet" description="Add your first one." />
+          <EmptyState
+            title="No transactions yet"
+            description="Add your first one."
+          />
         }
         refreshControl={
           <RefreshControl refreshing={isFetching} onRefresh={refresh} />

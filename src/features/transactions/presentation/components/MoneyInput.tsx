@@ -2,7 +2,8 @@ import React from 'react';
 import { TextInputProps } from 'react-native';
 import { Input } from '../../../../shared/components/Input';
 
-interface MoneyInputProps extends Omit<TextInputProps, 'value' | 'onChangeText'> {
+interface MoneyInputProps
+  extends Omit<TextInputProps, 'value' | 'onChangeText'> {
   label?: string;
   valueCents: number;
   error?: string;

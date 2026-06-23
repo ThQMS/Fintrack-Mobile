@@ -71,7 +71,9 @@ export class GetDashboardSummaryUseCase {
       return err(previousSummaryResult.error);
     }
 
-    const cashFlowResult = await new GetCashFlowUseCase(this.repository).execute({
+    const cashFlowResult = await new GetCashFlowUseCase(
+      this.repository,
+    ).execute({
       accountId: params.accountId,
       months: cashFlowMonths,
     });
@@ -86,7 +88,9 @@ export class GetDashboardSummaryUseCase {
       return err(transactionsResult.error);
     }
 
-    const currentBalanceResult = this.calculateBalance(transactionsResult.value);
+    const currentBalanceResult = this.calculateBalance(
+      transactionsResult.value,
+    );
     if (currentBalanceResult.isErr()) {
       return err(currentBalanceResult.error);
     }
@@ -169,7 +173,9 @@ export class GetDashboardSummaryUseCase {
       direction: 'down',
       currentBalance,
       previousBalance,
-      difference: differenceResult.isErr() ? Money.zero() : differenceResult.value,
+      difference: differenceResult.isErr()
+        ? Money.zero()
+        : differenceResult.value,
     };
   }
 }

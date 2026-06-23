@@ -36,7 +36,9 @@ export class TransactionRemoteDataSource {
     return handleResponse<TransactionDto>(res).map(TransactionModel.fromDto);
   }
 
-  async create(transaction: Transaction): Promise<Result<Transaction, Failure>> {
+  async create(
+    transaction: Transaction,
+  ): Promise<Result<Transaction, Failure>> {
     const res = await this.client.post(
       '/transactions',
       TransactionModel.toPayload(transaction),
@@ -49,7 +51,11 @@ export class TransactionRemoteDataSource {
     updates: Partial<Transaction>,
   ): Promise<Result<Transaction, Failure>> {
     const payload = updates.amount
-      ? { ...updates, amount_cents: updates.amount.toCents(), amount: undefined }
+      ? {
+          ...updates,
+          amount_cents: updates.amount.toCents(),
+          amount: undefined,
+        }
       : updates;
     const res = await this.client.patch(`/transactions/${id}`, payload);
     return handleResponse<TransactionDto>(res).map(TransactionModel.fromDto);
@@ -59,5 +65,4 @@ export class TransactionRemoteDataSource {
     const res = await this.client.delete(`/transactions/${id}`);
     return handleResponse<void>(res);
   }
-
 }

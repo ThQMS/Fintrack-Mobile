@@ -1,7 +1,12 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { MoneyText } from '../../../../shared/components/MoneyText';
-import { colors, radius, spacing, typography } from '../../../../shared/theme/theme';
+import {
+  colors,
+  radius,
+  spacing,
+  typography,
+} from '../../../../shared/theme/theme';
 import { Category } from '../../domain/entities/category';
 import { Transaction } from '../../domain/entities/transaction';
 import { CategoryBadge } from './CategoryBadge';
@@ -19,7 +24,11 @@ const relativeDate = (date: Date): string => {
     today.getMonth(),
     today.getDate(),
   );
-  const startDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const startDate = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
   const diffDays = Math.round(
     (startToday.getTime() - startDate.getTime()) / (24 * 60 * 60 * 1000),
   );
@@ -44,7 +53,9 @@ const fallbackCategory = (
 ): Pick<Category, 'name' | 'color' | 'icon'> => ({
   name: transaction.categoryId || 'Uncategorized',
   color: colors.background,
-  icon: transaction.categoryId ? transaction.categoryId.slice(0, 1).toUpperCase() : '-',
+  icon: transaction.categoryId
+    ? transaction.categoryId.slice(0, 1).toUpperCase()
+    : '-',
 });
 
 export const TransactionCard: React.FC<TransactionCardProps> = ({

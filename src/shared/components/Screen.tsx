@@ -18,7 +18,9 @@ export const Screen: React.FC<ScreenProps> = ({
   style,
 }) => (
   <SafeAreaView style={styles.safe} edges={edges}>
-    <View style={[styles.content, padded && styles.padded, style]}>{children}</View>
+    <View style={[styles.content, padded && styles.padded, style]}>
+      {children}
+    </View>
   </SafeAreaView>
 );
 

@@ -34,7 +34,12 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
         <Text style={styles.title}>Create account</Text>
       </View>
 
-      <Input label="Name" value={name} onChangeText={setName} placeholder="Your name" />
+      <Input
+        label="Name"
+        value={name}
+        onChangeText={setName}
+        placeholder="Your name"
+      />
       <Input
         label="E-mail"
         value={email}
@@ -71,6 +76,10 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
 const styles = StyleSheet.create({
   header: { marginBottom: spacing.xl, marginTop: spacing.xl },
   title: { ...typography.h1, color: colors.primary },
-  error: { ...typography.caption, color: colors.error, marginBottom: spacing.sm },
+  error: {
+    ...typography.caption,
+    color: colors.error,
+    marginBottom: spacing.sm,
+  },
   secondary: { marginTop: spacing.sm },
 });

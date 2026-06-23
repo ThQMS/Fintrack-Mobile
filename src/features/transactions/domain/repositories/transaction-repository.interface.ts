@@ -38,7 +38,9 @@ export interface CashFlowData {
 export type CashFlowMonths = 3 | 6 | 12;
 
 export interface TransactionRepository {
-  findAll(filters?: TransactionFilters): Promise<Result<Transaction[], Failure>>;
+  findAll(
+    filters?: TransactionFilters,
+  ): Promise<Result<Transaction[], Failure>>;
   findById(id: string): Promise<Result<Transaction, Failure>>;
   create(transaction: Transaction): Promise<Result<Transaction, Failure>>;
   update(

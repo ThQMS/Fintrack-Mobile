@@ -4,7 +4,14 @@ import { PolarChart, Pie } from 'victory-native';
 import { colors, radius, spacing } from '../../../../shared/theme/theme';
 import { CategorySummary } from '../../../transactions/domain/repositories/transaction-repository.interface';
 
-const PALETTE = ['#2E7D32', '#00BFA5', '#F9A825', '#C62828', '#5E35B1', '#1565C0'];
+const PALETTE = [
+  '#2E7D32',
+  '#00BFA5',
+  '#F9A825',
+  '#C62828',
+  '#5E35B1',
+  '#1565C0',
+];
 
 interface PieDatum {
   // Index signature lets victory-native@41 infer labelKey/valueKey/colorKey.
@@ -31,7 +38,12 @@ export const CategoryPieChart: React.FC<CategoryPieChartProps> = ({
 
   return (
     <View style={styles.container}>
-      <PolarChart data={data} labelKey="label" valueKey="value" colorKey="color">
+      <PolarChart
+        data={data}
+        labelKey="label"
+        valueKey="value"
+        colorKey="color"
+      >
         <Pie.Chart innerRadius="55%" />
       </PolarChart>
     </View>

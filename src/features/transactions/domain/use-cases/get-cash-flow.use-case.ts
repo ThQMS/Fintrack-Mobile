@@ -1,8 +1,5 @@
 import { Result, ok, err } from '../../../../core/error/result';
-import {
-  Failure,
-  validationFailure,
-} from '../../../../core/error/failures';
+import { Failure, validationFailure } from '../../../../core/error/failures';
 import {
   CashFlowData,
   CashFlowMonths,
@@ -30,7 +27,11 @@ export class GetCashFlowUseCase {
     }
 
     const now = new Date();
-    const start = new Date(now.getFullYear(), now.getMonth() - params.months + 1, 1);
+    const start = new Date(
+      now.getFullYear(),
+      now.getMonth() - params.months + 1,
+      1,
+    );
     const end = new Date(
       now.getFullYear(),
       now.getMonth() + 1,
