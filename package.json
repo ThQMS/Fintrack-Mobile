@@ -47,7 +47,7 @@
     "react-native-keychain": "^10.0.0",
     "react-native-reanimated": "^4.4.1",
     "react-native-safe-area-context": "^5.5.2",
-    "react-native-screens": "^4.25.2",
+    "react-native-screens": "^4.26.0",
     "react-native-worklets": "^0.9.2",
     "victory-native": "^41.26.0",
     "zod": "^4.2.1",
